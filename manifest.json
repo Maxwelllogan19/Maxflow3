@@ -1,0 +1,16 @@
+{
+  "name": "MaxFlow Elite",
+  "short_name": "MaxFlow",
+  "description": "Seu assistente pessoal de elite para hábitos, finanças e saúde.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#050b18",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3112/3112946.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

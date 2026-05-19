@@ -1,0 +1,6 @@
+{
+  "name": "MaxFlow",
+  "description": "App de tarefas, hábitos e metas com lembretes via ligação telefônica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

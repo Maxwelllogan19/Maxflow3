@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with phone number for reminders",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string", "description": "Phone number in E.164 format" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Daily or recurring habits",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "streak": { "type": "number" },
+        "lastCompletedDate": { "type": "string", "format": "date" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A single task or checklist item",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "reminderTime": { "type": "string", "format": "date-time" },
+        "callReminderSent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title"]
+    },
+    "WeeklyGoal": {
+      "title": "Weekly Goal",
+      "description": "General reminders or goals, can be one-time or monthly recurring",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "targetDate": { "type": "string", "format": "date" },
+        "reminderTime": { "type": "string", "description": "HH:mm format" },
+        "notified": { "type": "boolean" },
+        "isRecurring": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "targetDate"]
+    },
+    "Routine": {
+      "title": "Routine",
+      "description": "Fixed daily routines",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "period": { "type": "string", "enum": ["manhã", "tarde", "noite"] },
+        "order": { "type": "number" },
+        "lastCompletedDate": { "type": "string", "format": "date" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "period"]
+    },
+    "FinanceEntry": {
+      "title": "Finance Entry",
+      "description": "Income and expense tracking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["receita", "despesa"] },
+        "category": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "amount", "type", "date"]
+    },
+    "HealthMetric": {
+      "title": "Health Metric",
+      "description": "Daily health measurements including training and sleep",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["água", "treino", "sono", "bem-estar"] },
+        "value": { "type": "number" },
+        "note": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "value", "date"]
+    },
+    "HealthExam": {
+      "title": "Health Exam",
+      "description": "Scheduled health-related exams or tests",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["pendente", "concluído"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "date", "status"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "Monthly or one-time bills and their due dates",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string", "format": "date" },
+        "reminderTime": { "type": "string", "description": "HH:mm format" },
+        "status": { "type": "string", "enum": ["pendente", "pago"] },
+        "notified": { "type": "boolean" },
+        "isRecurring": { "type": "boolean" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "amount", "dueDate", "status"]
+    },
+    "UserStats": {
+      "title": "User Stats",
+      "description": "Points and progression for the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "totalXP": { "type": "number" },
+        "level": { "type": "number" },
+        "productivityXP": { "type": "number" },
+        "financeXP": { "type": "number" },
+        "healthXP": { "type": "number" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "totalXP", "level"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "userStats/{userId}": {
+      "schema": "UserStats",
+      "description": "User progression metrics"
+    },
+    "habits/{habitId}": {
+      "schema": "Habit",
+      "description": "Habit collection"
+    },
+    "tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Tasks collection"
+    },
+    "weeklyGoals/{goalId}": {
+      "schema": "WeeklyGoal",
+      "description": "Weekly goals archive"
+    },
+    "routines/{routineId}": {
+      "schema": "Routine",
+      "description": "User routines"
+    },
+    "finances/{entryId}": {
+      "schema": "FinanceEntry",
+      "description": "Finance entries"
+    },
+    "health/{metricId}": {
+      "schema": "HealthMetric",
+      "description": "Health logs"
+    },
+    "healthExams/{examId}": {
+      "schema": "HealthExam",
+      "description": "Scheduled health exams"
+    },
+    "bills/{billId}": {
+      "schema": "Bill",
+      "description": "User bills and due dates"
+    }
+  }
+}
